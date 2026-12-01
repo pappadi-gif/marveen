@@ -125,3 +125,23 @@
 .aa-input { font: inherit; font-size: 12px; color: var(--text); background: var(--bg); border: 1px solid var(--accent); border-radius: 999px; padding: 2px 9px; width: 11em; max-width: 100%; outline: none; }
 .aa-empty { font-size: 12px; color: var(--text-muted); }
 .aa-busy { opacity: .6; pointer-events: none; }
+
+/* Second brain search panel (web/ai-os/second-brain.js). Prefixed sb-, inside .aios only. */
+.aios .sb-form { display: flex; flex-wrap: wrap; gap: 8px; }
+.aios .sb-input { flex: 1 1 260px; min-width: 0; font: inherit; font-size: 14px; padding: 6px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--text); }
+.aios .sb-input:focus-visible, .aios .sb-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.aios .sb-select { font: inherit; font-size: 13px; padding: 4px 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--text); }
+.aios .sb-notice { font-size: 13px; color: var(--aios-warn); }
+.aios .sb-results { display: flex; flex-direction: column; gap: 14px; }
+.aios .sb-group { display: flex; flex-direction: column; gap: 8px; }
+.aios .sb-group-head { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); margin: 0; }
+.aios .sb-item { border-top: 1px solid var(--border); padding-top: 8px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.aios .sb-group .sb-item:first-of-type { border-top: 0; padding-top: 0; }
+.aios .sb-item-head { display: flex; gap: 8px; align-items: baseline; min-width: 0; }
+.aios .sb-item-title { font-weight: 500; overflow-wrap: anywhere; }
+.aios .sb-snippet { margin: 0; font-size: 13px; color: var(--text-dim, var(--text)); overflow-wrap: anywhere; }
+.aios .sb-item-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 12px; }
+.aios .sb-actions { display: flex; gap: 6px; }
+.aios .sb-detail { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.aios .sb-body { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 13px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px 10px; max-height: 320px; overflow: auto; width: 100%; box-sizing: border-box; }
+.aios .sb-related { border-left: 3px solid var(--aios-new-soft); padding-left: 10px; display: flex; flex-direction: column; gap: 6px; }
