@@ -1,0 +1,109 @@
+/* AI OS home page (fork-local feature), see web/ai-os/ai-os.js.
+   Layout follows the approved mockup (store/ai-os/kezdolap-vazlat.html): a
+   command desk, left column = what needs the owner, right column = the fleet.
+   Colors come from the dashboard's own theme tokens (style.css :root and
+   [data-theme="dark"]); only the status hues the dashboard has no token for
+   are defined here, per theme. Every class is prefixed aios- so nothing here
+   can restyle an upstream element. */
+.aios {
+  --aios-warn: #b26a00;
+  --aios-warn-soft: #fdf1dc;
+  --aios-new: #2f5bd3;
+  --aios-new-soft: #e6ecfb;
+  --aios-idle-soft: rgba(135, 134, 127, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 1180px;
+  min-width: 0;
+}
+[data-theme="dark"] .aios {
+  --aios-warn: #e9a740;
+  --aios-warn-soft: #33270f;
+  --aios-new: #7d9cf0;
+  --aios-new-soft: #1f2a45;
+  --aios-idle-soft: rgba(115, 114, 108, 0.22);
+}
+.aios [hidden] { display: none !important; }
+
+.aios-header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+.aios-title { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; margin: 0; color: var(--text); text-wrap: balance; }
+.aios-date, .aios-updated { font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.aios-updated { margin-left: auto; }
+
+.aios-stats { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13px; color: var(--text-muted); }
+.aios-stats b { font-size: 20px; color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; margin-right: 5px; }
+
+.aios-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 900px) { .aios-grid { grid-template-columns: minmax(0, 1fr); } }
+.aios-col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+
+.aios-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.aios-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.aios-head h2 { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); margin: 0; }
+.aios-count { font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.aios-muted { color: var(--text-muted); font-size: 13px; margin: 0; }
+.aios-why { display: block; color: var(--text-muted); font-size: 13px; }
+.aios-time, .aios-seq { font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.aios-more { margin: 0; font-size: 13px; }
+.aios-more a { color: var(--accent); text-decoration: none; }
+.aios-more a:hover { text-decoration: underline; }
+
+.aios-brief { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; color: var(--text); }
+.aios-topic { font-weight: 500; }
+
+.aios-decision { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 10px 0; border-top: 1px solid var(--border); }
+.aios-decision:first-child { border-top: 0; padding-top: 0; }
+.aios-decision p { margin: 0; overflow-wrap: anywhere; }
+
+.aios-pill { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.aios-p-urgent { background: var(--danger-soft); color: var(--danger); }
+.aios-p-high { background: var(--aios-warn-soft); color: var(--aios-warn); }
+.aios-p-normal, .aios-p-low { background: var(--aios-idle-soft); color: var(--text-dim); }
+.aios-p-ok { background: var(--success-soft); color: var(--success); }
+.aios-p-new { background: var(--aios-new-soft); color: var(--aios-new); }
+
+.aios-btn { font: inherit; font-size: 13px; border: 1px solid var(--border); background: var(--bg); color: var(--text); border-radius: var(--radius-sm); padding: 4px 10px; cursor: pointer; white-space: nowrap; }
+.aios-btn:hover { border-color: var(--accent); }
+.aios-btn:focus-visible, .aios-agent:focus-visible, .aios-more a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.aios-projects { display: flex; flex-direction: column; gap: 10px; }
+.aios-proj { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
+.aios-name { font-weight: 500; overflow-wrap: anywhere; }
+.aios-note { grid-column: 1 / -1; color: var(--text-muted); font-size: 13px; }
+
+.aios-team { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+.aios-agent { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0; color: inherit; text-decoration: none; }
+a.aios-agent:hover { border-color: var(--accent); }
+.aios-new { border-style: dashed; }
+.aios-role { font-weight: 600; font-size: 14px; overflow-wrap: anywhere; }
+.aios-who { font-size: 13px; color: var(--text-muted); }
+.aios-legend { font-size: 13px; color: var(--text-muted); margin: 0; }
+.aios-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+.aios-d-ok { background: var(--success); }
+.aios-d-idle { background: var(--text-muted); }
+.aios-d-new { background: var(--aios-new); }
+
+.aios-quota { display: flex; flex-direction: column; gap: 6px; }
+.aios-qrow { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-muted); }
+.aios-qpct { font-variant-numeric: tabular-nums; color: var(--text); }
+.aios-bar { height: 8px; border-radius: 4px; background: var(--aios-idle-soft); overflow: hidden; }
+.aios-bar span { display: block; height: 100%; width: 0; }
+.aios-bar-ok { background: var(--success); }
+.aios-bar-warn { background: var(--aios-warn); }
+.aios-bar-crit { background: var(--danger); }
+.aios-bar-idle { background: var(--text-muted); }
+.aios-missing { font-size: 13px; color: var(--aios-warn); margin: 0; }
+
+.aios-later { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.aios-later div { border: 1px dashed var(--border); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 13px; color: var(--text-muted); }
+.aios-later b { display: block; color: var(--text); font-weight: 500; margin-bottom: 2px; }
