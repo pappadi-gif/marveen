@@ -70,6 +70,8 @@
       'aiOs.later.kpi_desc': 'részlegenként, az Analytics ügynöktől',
       'aiOs.error': 'Nem sikerült betölteni: {msg}',
       'aiOs.refresh': 'Frissítés',
+      'aiOs.theme.dark': 'Sötét mód',
+      'aiOs.theme.light': 'Világos mód',
       'aiOs.updated': 'frissítve {time}',
     },
     en: {
@@ -129,6 +131,8 @@
       'aiOs.later.kpi_desc': 'per department, from the Analytics agent',
       'aiOs.error': 'Could not load: {msg}',
       'aiOs.refresh': 'Refresh',
+      'aiOs.theme.dark': 'Dark mode',
+      'aiOs.theme.light': 'Light mode',
       'aiOs.updated': 'updated {time}',
     },
   }
@@ -245,6 +249,7 @@
           <h1 class="aios-title" id="aiOsGreeting"></h1>
           <span class="aios-date" id="aiOsDate"></span>
           <span class="aios-updated" id="aiOsUpdated"></span>
+          <button type="button" class="aios-btn" id="aiOsTheme"></button>
           <button type="button" class="aios-btn" id="aiOsRefresh">${esc(tr('aiOs.refresh'))}</button>
         </div>
         <div class="aios-stats" id="aiOsStats"></div>
@@ -284,6 +289,19 @@
         </div>
       </div>`
     root.querySelector('#aiOsRefresh').addEventListener('click', () => loadAiOsPage())
+    // Visible light/dark switch on the home page. It drives the dashboard's own
+    // sidebar toggle (#themeToggle), so the choice is stored the same way.
+    const themeBtn = root.querySelector('#aiOsTheme')
+    const syncTheme = () => {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark'
+      themeBtn.textContent = tr(dark ? 'aiOs.theme.light' : 'aiOs.theme.dark')
+    }
+    themeBtn.addEventListener('click', () => {
+      const t = document.getElementById('themeToggle')
+      if (t) t.click()
+      syncTheme()
+    })
+    syncTheme()
   }
 
   const $ = (id) => document.getElementById(id)
