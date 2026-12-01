@@ -5,9 +5,9 @@ import type { RouteContext } from './types.js'
 // AI OS home page (fork-local feature): the static assets of the "AI OS"
 // landing page live in web/ai-os/ and are served from here, so the upstream
 // static route (static.ts, a strict allowlist) stays untouched. The page itself
-// reads only existing dashboard APIs (/api/overview, /api/kanban, /api/approvals,
-// /api/kanban-projects/summary, /api/daily-log, /api/agents); it has no data
-// endpoint of its own.
+// reads existing dashboard APIs (/api/overview, /api/kanban, /api/approvals,
+// /api/kanban-projects/summary, /api/daily-log, /api/agents). Its search panel
+// (second-brain.js) reads /api/sb/*, which lives in routes/second-brain.ts.
 //
 // Allowlist, not a directory mount: only these exact URLs map to files, so no
 // path from the request ever reaches the filesystem (no traversal surface).
@@ -15,6 +15,8 @@ export const AI_OS_ASSETS: Readonly<Record<string, string>> = Object.freeze({
   '/ai-os/ai-os.js': 'ai-os.js',
   '/ai-os/ai-os.css': 'ai-os.css',
   '/ai-os/agent-areas.js': 'agent-areas.js',
+  // Second brain search panel (stage 1), loaded by ai-os.js on demand.
+  '/ai-os/second-brain.js': 'second-brain.js',
 })
 
 export function aiOsAssetFile(path: string): string | null {

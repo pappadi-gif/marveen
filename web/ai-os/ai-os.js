@@ -253,6 +253,7 @@
           <button type="button" class="aios-btn" id="aiOsRefresh">${esc(tr('aiOs.refresh'))}</button>
         </div>
         <div class="aios-stats" id="aiOsStats"></div>
+        <section class="aios-panel sb-panel" id="aiOsSearch"></section>
         <div class="aios-grid">
           <div class="aios-col">
             <section class="aios-panel" aria-labelledby="aiOsBriefH">
@@ -457,6 +458,19 @@
     return { entries: Array.isArray(entries) ? entries : [], date, isToday: date === today }
   }
 
+  // Second brain search (web/ai-os/second-brain.js): loaded on first use, then
+  // mounted on the #aiOsSearch section every time the frame is rebuilt. If the
+  // file is not there yet, it mounts itself once it arrives.
+  let sbScriptAdded = false
+  function mountSecondBrain() {
+    if (window.aiOsSecondBrain) { window.aiOsSecondBrain.mount(document.getElementById('aiOsSearch')); return }
+    if (sbScriptAdded) return
+    sbScriptAdded = true
+    const s = document.createElement('script')
+    s.src = '/ai-os/second-brain.js'
+    document.head.appendChild(s)
+  }
+
   let refreshTimer = null
   let wired = false
   let builtLang = null
@@ -471,6 +485,7 @@
     if (builtLang !== window._lang || !document.getElementById('aiOsStats')) {
       skeleton(root)
       builtLang = window._lang
+      mountSecondBrain()
     }
     if (!wired) {
       wired = true
