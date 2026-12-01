@@ -14,6 +14,7 @@ import type { RouteContext } from './types.js'
 export const AI_OS_ASSETS: Readonly<Record<string, string>> = Object.freeze({
   '/ai-os/ai-os.js': 'ai-os.js',
   '/ai-os/ai-os.css': 'ai-os.css',
+  '/ai-os/agent-areas.js': 'agent-areas.js',
 })
 
 export function aiOsAssetFile(path: string): string | null {

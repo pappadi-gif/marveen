@@ -27,6 +27,7 @@ import { measureClaudeCliVersion } from '../claude-cli-version.js'
 import { hasLaunchTrace, hasPackageManifestFile, startsWithPackageShell } from '../agent-package/marker.js'
 import { OWNER_DISPLAY_NAME_MAX_INPUT, ownerDisplayName, packageDescription, packageSummaryField } from '../agent-package/install.js'
 import { readUpdatingTrace } from '../agent-package/update.js'
+import { readAgentAreas, writeAgentAreas, parseAreasBody } from '../agent-areas.js'
 
 import { claudeSupportForCli, CLAUDE_MODEL_MIN_CLI } from '../../claude-cli-support.js'
 import { CHANNEL_PLUGIN_IDS } from '../plugin-ids.js'
@@ -531,6 +532,8 @@ export interface AgentSummary {
   /** Short owner-written role line shown in the team graph; '' when unset. */
   tagline: string
   description: string
+  /** Fork-local (agent-areas.ts): the agent's areas, stored or seeded from the description. */
+  areas: string[]
   /** The concrete model id this agent resolves to. Unchanged meaning: for a
    *  config that names a `model`, this is exactly what it always was. */
   model: string
@@ -706,14 +709,16 @@ function getAgentSummary(name: string): AgentSummary {
   // The main agent runs in PROJECT_ROOT, not in agents/<name>; see
   // resolveTranscriptLocation.
   const transcript = resolveTranscriptLocation(name)
+  // MIOAGENTINSTALL1114 (plan 4.2, M13): a package agent's CLAUDE.md starts with the import lines, so its
+  // description comes from the package record (an unreadable record keeps the old path).
+  const description = packageDescription(dir) ?? extractDescriptionFromClaudeMd(claudeMd)
 
   return {
     name,
     displayName: readAgentDisplayName(name),
     tagline: readAgentTagline(name),
-    // MIOAGENTINSTALL1114 (plan 4.2, M13): a package agent's CLAUDE.md starts with the import lines, so its
-    // description comes from the package record (an unreadable record keeps the old path).
-    description: packageDescription(dir) ?? extractDescriptionFromClaudeMd(claudeMd),
+    description,
+    areas: readAgentAreas(name, description),
     package: packageSummaryField(dir),
     // MIOAGENTB4-1122 (plan 8.4, D11): an interrupted package update shows, instead of looking like an available one.
     interruptedUpdate: readUpdatingTrace(name),
@@ -2047,6 +2052,26 @@ export async function tryHandleAgents(ctx: RouteContext, webDir: string): Promis
     }
     const body = await readBody(req)
     json(res, applyAgentTeam(name, JSON.parse(body.toString())))
+    return true
+  }
+
+  // Fork-local (agent-areas.ts): PUT /api/agents/:name/areas {areas: string[]} -> {ok, areas}
+  const areasMatch = path.match(/^\/api\/agents\/([^/]+)\/areas$/)
+  if (areasMatch && method === 'PUT') {
+    let name: string
+    try { name = decodeURIComponent(areasMatch[1]) } catch { json(res, { error: 'Invalid agent name' }, 400); return true }
+    let exists = false
+    try { exists = name !== MAIN_AGENT_ID && existsSync(agentDir(name)) } catch { /* invalid name: not found */ }
+    if (!exists) { json(res, { error: 'Agent not found' }, 404); return true }
+    if (!mayActAsOwner(ctx.auth, req)) {
+      refuseOwner(res, 'Changing an agent\'s areas needs the dashboard login (an owner session).')
+      return true
+    }
+    let body: unknown
+    try { body = JSON.parse((await readBody(req)).toString()) } catch { json(res, { error: 'Invalid JSON body' }, 400); return true }
+    const parsed = parseAreasBody(body)
+    if ('error' in parsed) { json(res, { error: parsed.error }, 400); return true }
+    json(res, { ok: true, areas: writeAgentAreas(name, parsed.areas) })
     return true
   }
 

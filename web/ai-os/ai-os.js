@@ -406,9 +406,14 @@
     const cards = list.map((a) => {
       const role = departmentLabel(a) || a.displayName || a.name
       const running = !!a.running
-      return `<a class="aios-agent" href="#agents" title="${esc(tr(running ? 'aiOs.team.running' : 'aiOs.team.stopped'))}">
+      // The card is a <div>, not a link: the area chips inside it are buttons
+      // (a button inside <a> is invalid and would navigate on click). The
+      // name part links to the Agents page.
+      const areas = window.AgentAreas ? window.AgentAreas.render(a.name, a.areas, { compact: true }) : ''
+      return `<div class="aios-agent">
+        <a class="aios-agent-link" href="#agents" title="${esc(tr(running ? 'aiOs.team.running' : 'aiOs.team.stopped'))}">
         <span class="aios-role"><span class="aios-dot ${running ? 'aios-d-ok' : 'aios-d-idle'}"></span>${esc(role)}</span>
-        <span class="aios-who">${esc(a.displayName || a.name)}</span></a>`
+        <span class="aios-who">${esc(a.displayName || a.name)}</span></a>${areas}</div>`
     })
     for (const d of future) {
       cards.push(`<div class="aios-agent aios-new"><span class="aios-role"><span class="aios-dot aios-d-new"></span>${esc(d.label)}</span><span class="aios-who">${esc(tr('aiOs.team.future'))}</span></div>`)
@@ -507,7 +512,9 @@
     if (projects.status === 'fulfilled') renderProjects(projects.value)
     else $('aiOsProjects').innerHTML = errorLine(projects.reason)
 
-    if (agents.status === 'fulfilled') renderTeam(agents.value)
+    // An open area input survives the auto-refresh (the owner is typing in it).
+    const editingTeam = window.AgentAreas && window.AgentAreas.isEditing($('aiOsTeam'))
+    if (agents.status === 'fulfilled') { if (!editingTeam) renderTeam(agents.value) }
     else $('aiOsTeam').innerHTML = errorLine(agents.reason)
 
     if (ov.status === 'fulfilled') renderQuota(ov.value.quota)
