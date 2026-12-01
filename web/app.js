@@ -4678,6 +4678,7 @@ async function openMarveenDetail() {
   avatar.innerHTML = `<img src="/api/marveen/avatar${avatarBust()}" alt="${escapeHtml(displayName)}">`
   document.getElementById('agentDetailName').textContent = displayName
   document.getElementById('agentDetailDesc').textContent = m.description || ''
+  if (window.AgentAreas) window.AgentAreas.mountAfter(document.getElementById('agentDetailDesc'), null)
   // The main agent's name is BOT_NAME in .env (the onboarding sets it), not an agent-config displayName.
   resetAgentRename(false)
   document.getElementById('agentDetailModel').textContent = m.model || '-'
@@ -5211,6 +5212,7 @@ async function openAgentDetail(agentName) {
     : initial
   document.getElementById('agentDetailName').textContent = detailLabel
   document.getElementById('agentDetailDesc').textContent = currentAgent.description || ''
+  if (window.AgentAreas) window.AgentAreas.mountAfter(document.getElementById('agentDetailDesc'), currentAgent.name, currentAgent.areas)
   resetAgentRename(true)
   document.getElementById('agentDetailModel').textContent = currentAgent.activeModel || currentAgent.model || 'inherit'
   document.getElementById('agentDetailModelRestarting').hidden = true
