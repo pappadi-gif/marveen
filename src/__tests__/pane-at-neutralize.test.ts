@@ -448,6 +448,7 @@ describe('tmux typing lives only in the listed files', () => {
     'src/web/channel-plugin-unlock.ts': 'B/C',
     'src/web/channel-monitor.ts': 'B/C',
     'src/web/agent-worker.ts': 'B/C',
+    'src/web/agent-unstick.ts': 'C: Escape only (the dashboard "Nem válaszol?" menu, fork-local)',
     'src/web/reauth-healer.ts': 'B/C (via the tmux-keys.ts builders)',
     'src/web/tmux-keys.ts': 'argument builders only',
     'scripts/stuck-modal-guard.sh': 'C',

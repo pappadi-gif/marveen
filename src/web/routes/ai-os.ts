@@ -15,6 +15,8 @@ export const AI_OS_ASSETS: Readonly<Record<string, string>> = Object.freeze({
   '/ai-os/ai-os.js': 'ai-os.js',
   '/ai-os/ai-os.css': 'ai-os.css',
   '/ai-os/agent-areas.js': 'agent-areas.js',
+  // "Nem válaszol?" menu on the agent cards and the agent detail page.
+  '/ai-os/agent-unstick.js': 'agent-unstick.js',
   // Second brain search panel (stage 1), loaded by ai-os.js on demand.
   '/ai-os/second-brain.js': 'second-brain.js',
 })
