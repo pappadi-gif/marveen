@@ -145,3 +145,24 @@
 .aios .sb-detail { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
 .aios .sb-body { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 13px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px 10px; max-height: 320px; overflow: auto; width: 100%; box-sizing: border-box; }
 .aios .sb-related { border-left: 3px solid var(--aios-new-soft); padding-left: 10px; display: flex; flex-direction: column; gap: 6px; }
+
+/* "Nem válaszol?" menu (web/ai-os/agent-unstick.js). The dialog reuses the
+   dashboard's modal classes; only its own parts are styled here, prefixed au-. */
+.aios-agent .au-btn, .aios-head .au-btn { align-self: flex-start; margin-top: 6px; font-size: 12px; padding: 3px 10px; line-height: 1.4; }
+.aios-head .au-btn { margin: 0 0 0 auto; }
+.au-mount { margin-top: 8px; }
+.au-body { display: flex; flex-direction: column; gap: 12px; }
+.au-intro { margin: 0; color: var(--text-muted); font-size: 14px; }
+.au-steps { display: flex; flex-direction: column; gap: 8px; }
+.au-step { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 12px; align-items: center; font-size: 13px; color: var(--text-muted); }
+.au-step button { width: 100%; padding: 8px 12px; font-size: 14px; line-height: 1.3; }
+@media (max-width: 600px) { .au-step { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+.au-status { margin: 0; min-height: 1.4em; font-size: 14px; color: var(--text); }
+.au-status.au-ok { color: var(--success, #2e7d32); }
+.au-status.au-warn { color: var(--warning, #b26a00); }
+.au-status.au-err { color: var(--danger, #c62828); }
+.au-pane {
+  margin: 0; max-height: 50vh; overflow: auto; padding: 10px 12px;
+  background: var(--bg-code, rgba(0, 0, 0, 0.04)); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  font: 12px/1.35 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre; color: var(--text);
+}

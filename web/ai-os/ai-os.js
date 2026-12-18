@@ -411,10 +411,11 @@
       // (a button inside <a> is invalid and would navigate on click). The
       // name part links to the Agents page.
       const areas = window.AgentAreas ? window.AgentAreas.render(a.name, a.areas, { compact: true }) : ''
+      const unstick = window.AgentUnstick ? window.AgentUnstick.buttonHtml(a.name, a.displayName || a.name) : ''
       return `<div class="aios-agent">
         <a class="aios-agent-link" href="#agents" title="${esc(tr(running ? 'aiOs.team.running' : 'aiOs.team.stopped'))}">
         <span class="aios-role"><span class="aios-dot ${running ? 'aios-d-ok' : 'aios-d-idle'}"></span>${esc(role)}</span>
-        <span class="aios-who">${esc(a.displayName || a.name)}</span></a>${areas}</div>`
+        <span class="aios-who">${esc(a.displayName || a.name)}</span></a>${areas}${unstick}</div>`
     })
     for (const d of future) {
       cards.push(`<div class="aios-agent aios-new"><span class="aios-role"><span class="aios-dot aios-d-new"></span>${esc(d.label)}</span><span class="aios-who">${esc(tr('aiOs.team.future'))}</span></div>`)
@@ -530,6 +531,8 @@
     // An open area input survives the auto-refresh (the owner is typing in it).
     const editingTeam = window.AgentAreas && window.AgentAreas.isEditing($('aiOsTeam'))
     if (agents.status === 'fulfilled') { if (!editingTeam) renderTeam(agents.value) }
+    // The main agent is not a department card: its "Nem válaszol?" button sits in the team panel head.
+    if (window.AgentUnstick && typeof mainAgentId === 'function') window.AgentUnstick.mount($('aiOsTeamH').parentNode, (me.status === 'fulfilled' && me.value.agentId) || mainAgentId(), (me.status === 'fulfilled' && me.value.name) || mainAgentId(), { named: true }) // eslint-disable-line no-undef
     else $('aiOsTeam').innerHTML = errorLine(agents.reason)
 
     if (ov.status === 'fulfilled') renderQuota(ov.value.quota)

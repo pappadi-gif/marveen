@@ -4679,6 +4679,7 @@ async function openMarveenDetail() {
   document.getElementById('agentDetailName').textContent = displayName
   document.getElementById('agentDetailDesc').textContent = m.description || ''
   if (window.AgentAreas) window.AgentAreas.mountAfter(document.getElementById('agentDetailDesc'), null)
+  if (window.AgentUnstick) window.AgentUnstick.mountDetail(mainAgentId(), displayName)
   // The main agent's name is BOT_NAME in .env (the onboarding sets it), not an agent-config displayName.
   resetAgentRename(false)
   document.getElementById('agentDetailModel').textContent = m.model || '-'
@@ -4943,6 +4944,7 @@ function renderAgents() {
     mCard.querySelector('.agent-conversation-btn')?.addEventListener('click', (e) => {
       e.stopPropagation(); openConversationModal(mainAgentId(), t('agents.marveen_boss'))
     })
+    if (window.AgentUnstick) window.AgentUnstick.mount(mCard.querySelector('.agent-card-actions'), mainAgentId(), displayName)
     mCard.addEventListener('click', () => onAgentCardClick(mainAgentId(), openMarveenDetail))
     agentsGrid.insertBefore(mCard, addBtn)
   }
@@ -5025,6 +5027,7 @@ function renderAgents() {
     card.querySelector('.agent-conversation-btn')?.addEventListener('click', (e) => {
       e.stopPropagation(); openConversationModal(agent.name, label)
     })
+    if (window.AgentUnstick) window.AgentUnstick.mount(card.querySelector('.agent-card-actions'), agent.name, label)
     card.addEventListener('click', () => onAgentCardClick(agent.name, () => openAgentDetail(agent.name)))
     // Only running agents have a live session to look at, so only they get the
     // copy-the-tmux-command buttons.
@@ -5213,6 +5216,7 @@ async function openAgentDetail(agentName) {
   document.getElementById('agentDetailName').textContent = detailLabel
   document.getElementById('agentDetailDesc').textContent = currentAgent.description || ''
   if (window.AgentAreas) window.AgentAreas.mountAfter(document.getElementById('agentDetailDesc'), currentAgent.name, currentAgent.areas)
+  if (window.AgentUnstick) window.AgentUnstick.mountDetail(currentAgent.name, detailLabel)
   resetAgentRename(true)
   document.getElementById('agentDetailModel').textContent = currentAgent.activeModel || currentAgent.model || 'inherit'
   document.getElementById('agentDetailModelRestarting').hidden = true
